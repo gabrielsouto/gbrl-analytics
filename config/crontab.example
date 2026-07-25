@@ -1,0 +1,19 @@
+# =====================================================================
+# Analytics Lite - cron jobs
+#
+# Edit your crontab with:   crontab -e
+# Find your PHP 8.2+ CLI path with:  which php
+#
+# Replace:
+#   PHPBIN  -> full path to the PHP 8.2+ CLI binary
+#   APPDIR  -> absolute path to this project (the folder containing /bin)
+# =====================================================================
+
+# --- Hourly aggregation (folds raw hits into the daily tables) --------
+5 * * * * /usr/bin/php /home/USER/analytics-lite/bin/aggregate.php >> /home/USER/analytics-lite/storage/logs/cron-aggregate.log 2>&1
+
+# --- Daily retention cleanup at 03:30 (deletes raw data > 30 days) ----
+30 3 * * * /usr/bin/php /home/USER/analytics-lite/bin/cleanup.php >> /home/USER/analytics-lite/storage/logs/cron-cleanup.log 2>&1
+
+# Optional: keep the cron log files from growing unbounded (weekly trim).
+0 4 * * 0 /usr/bin/find /home/USER/analytics-lite/storage/logs -name 'cron-*.log' -size +5M -delete

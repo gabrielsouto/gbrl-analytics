@@ -1,0 +1,31 @@
+# =====================================================================
+# Virtual host LOCAL para o Analytics Lite (Apache 2.4 / XAMPP)
+#
+# Faz a pasta public/ ser o document root.
+#
+# COMO USAR (XAMPP):
+# 1. Copie o bloco abaixo para o final de:
+#      <XAMPP>/apache/conf/extra/httpd-vhosts.conf
+#    (no XAMPP esse arquivo já é incluído pelo httpd.conf)
+# 2. Adicione esta linha ao arquivo hosts do Windows
+#      C:\Windows\System32\drivers\etc\hosts   (abra como Administrador)
+#        127.0.0.1   analytics.local
+# 3. Confirme que mod_rewrite está ativo no httpd.conf (linha sem #):
+#        LoadModule rewrite_module modules/mod_rewrite.so
+# 4. Reinicie o Apache.
+# 5. Acesse:  http://analytics.local/login
+# =====================================================================
+
+<VirtualHost *:80>
+    ServerName analytics.local
+    DocumentRoot "D:/path/to/analytics-lite/public"
+
+    <Directory "D:/path/to/analytics-lite/public">
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog  "D:/path/to/analytics-lite/storage/logs/apache-error.log"
+    CustomLog "D:/path/to/analytics-lite/storage/logs/apache-access.log" common
+</VirtualHost>

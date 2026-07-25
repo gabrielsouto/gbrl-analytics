@@ -1,0 +1,45 @@
+# Analytics Lite - public document root
+# The subdomain document root MUST point to this /public folder.
+
+# Override the parent project's "Require all denied" (defense-in-depth
+# for app/, config/, storage/, etc.) — this folder is the actual webroot
+# and must be reachable.
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve tracker.js, collect.php, assets, and existing files directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else -> front controller (dashboard router).
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# ---- Security headers (dashboard responses; collector sets its own) --------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    # HSTS - enable once HTTPS is confirmed working.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# Don't serve dotfiles.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Long cache for the tracker (bump the ?v= query when you change it).
+<IfModule mod_headers.c>
+    <FilesMatch "tracker\.js$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+</IfModule>
+
+Options -Indexes

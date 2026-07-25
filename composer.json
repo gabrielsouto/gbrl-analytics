@@ -1,0 +1,25 @@
+{
+    "name": "selfhosted/analytics-lite",
+    "description": "Privacy-first, self-hosted web analytics for small sites and microsite fleets.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-json": "*",
+        "ext-hash": "*"
+    },
+    "require-dev": {},
+    "autoload": {
+        "psr-4": {
+            "AnalyticsLite\\": "app/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "php tests/run.php"
+    }
+}

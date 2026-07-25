@@ -1,0 +1,5 @@
+site_key,name,allowed_hosts,active
+marketing-site,Marketing Site,example.com www.example.com,1
+docs,Documentation,docs.example.com,1
+shop,Demo Shop,shop.example.com,1
+blog,Demo Blog,blog.example.com,0
